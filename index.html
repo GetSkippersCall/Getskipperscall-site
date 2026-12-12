@@ -370,7 +370,7 @@ form{background:var(--card);border-radius:26px;padding:24px;display:grid;gap:16p
 label{display:grid;gap:6px;font-weight:700;font-size:15.5px}label small{font-weight:500;color:var(--body);font-size:14px}
 input{font:600 18px var(--disp);padding:14px;border-radius:14px;border:2px solid var(--line);color:var(--deep);width:100%;background:#fff}
 input:focus{border-color:var(--ground);outline:none}
-#bsug{display:grid;gap:6px;margin-top:-6px}#bsug:empty{display:none}#bsug .bs{font:600 16px var(--disp);text-align:left;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--deep);cursor:pointer}#bsug .bs:active{border-color:var(--ground)}#bnote{font-size:14px;color:var(--body);margin-top:-8px}#bnote:empty{display:none}
+#bsug{display:grid;gap:6px;margin-top:-6px;max-height:310px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;align-content:start;grid-auto-rows:max-content}#bsug:empty{display:none}#bsug .bs{font:600 16px var(--disp);text-align:left;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--deep);cursor:pointer}#bsug .bs:active{border-color:var(--ground)}#bnote{font-size:14px;color:var(--body);margin-top:-8px}#bnote:empty{display:none}
 select{font:600 18px var(--disp);padding:14px;border-radius:14px;border:2px solid var(--line);color:var(--deep);width:100%;background:#fff}select:focus{border-color:var(--ground);outline:none}
 .res{border-radius:18px;padding:16px;background:var(--foam);min-height:92px}
 .res .rk{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0A626B}
@@ -488,11 +488,11 @@ function mbBoatListSearch_(text, max){
 function show(){var t=i.value.replace(/\s+/g,' ').trim();s.innerHTML='';if(t&&t===picked){n.textContent='On our list.';return}
  var m=t.match(/(^|\s)(19[5-9]\d|20[0-4]\d)(?=\s|$)/),y=m?m[2]:'',q=(y?t.replace(y,' '):t).trim();
  if(q.replace(/[^a-z0-9]/gi,'').length<2){n.textContent='';return}
- var r=mbBoatListSearch_(q,6);
+ var r=mbBoatListSearch_(q,MB_BL_ROWS.length);
  if(!r.length){n.textContent='Not on our list yet. Keep typing your boat as you know it. We will add it.';return}
  n.textContent=r[0].near?'Closest on our list. Tap yours, or keep typing your own.':'Tap your boat.';
  r.forEach(function(o){var b=document.createElement('button');b.type='button';b.className='bs';b.textContent=o.label;
-  b.addEventListener('click',function(){picked=(y?y+' ':'')+o.label;i.value=picked;s.innerHTML='';n.textContent='On our list.'});s.appendChild(b)})}
+  b.addEventListener('click',function(){picked=(y?y+' ':'')+o.label;i.value=picked;s.innerHTML='';n.textContent='On our list.'});s.appendChild(b)});s.scrollTop=0}
 i.addEventListener('input',show)})();
 </script>
 <!--/BOATQ-->   <label for="email">Email<small>Used only to tell you when your area is covered. One tap stops it.</small><input id="email" name="email" type="email" autocomplete="email" maxlength="120"></label>
@@ -559,7 +559,7 @@ footer span.r{margin-left:auto}footer .fine{display:block;font-size:13.5px;margi
 <footer><div class="wrap"><span class="fine">Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>, licensed CC BY 4.0, and by NOAA and the National Weather Service. Skipper's Call is not affiliated with or endorsed by NOAA or the National Weather Service.</span><span class="fine">* Skipper's Call is a planning aid. It grades a trip from the forecast for your boat, and a forecast can be wrong. It does not tell you that a trip is safe. It does not replace your own judgment, your charts or the official marine forecast. You are the skipper, and every decision to leave the dock is yours.</span><span class="fine">Screens shown are draft designs. The places and numbers in them are examples.</span></div><div class="wrap">
  <span>© 2026 CJL2 LLC. Skipper's Call™</span>
  <a href="/why/">Why it works</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a>
- <span class="r">site 1.20, 12 Dec 2026</span>
+ <span class="r">site 1.21, 12 Dec 2026</span>
 </div></footer>
 
 <script>
