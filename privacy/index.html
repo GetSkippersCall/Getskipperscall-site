@@ -108,7 +108,7 @@ footer span.r{margin-left:auto}footer .fine{display:block;font-size:13.5px;margi
 <footer><div class="wrap"><span class="fine">Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>, licensed CC BY 4.0, and by NOAA and the National Weather Service. Skipper's Call is not affiliated with or endorsed by NOAA or the National Weather Service.</span><span class="fine">* Skipper's Call is a planning aid. It grades a trip from the forecast for your boat, and a forecast can be wrong. It does not tell you that a trip is safe. It does not replace your own judgment, your charts or the official marine forecast. You are the skipper, and every decision to leave the dock is yours.</span><span class="fine">Screens shown are draft designs. The places and numbers in them are examples.</span></div><div class="wrap">
  <span>© 2026 CJL2 LLC. Skipper's Call™</span>
  <a href="/why/">Why it works</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a>
- <span class="r">site 1.21, 12 Dec 2026</span>
+ <span class="r">site 1.23, 12 Dec 2026</span>
 </div></footer>
 
 <script>
@@ -197,7 +197,15 @@ $('zip').addEventListener('input',function(){
   if(v.length===5)paint(regionOf(v),'zip');
 });
 function pick(e){var t=e.target.closest('[data-r]');if(t){paint(parseInt(t.getAttribute('data-r'),10),'map');return true}return false}
-$('map').addEventListener('click',pick);
+var CP=null,MAXD=120;   // 1.22: a tap anywhere on the map picks the nearest stretch of coast, within 120 map units
+function near(e){var m=$('map');if(!m.createSVGPoint||!m.getScreenCTM)return 0;
+ if(!CP){CP=[];m.querySelectorAll('.cst').forEach(function(p){var n=p.getTotalLength(),r=parseInt(p.getAttribute('data-r'),10);for(var d=0;d<=n;d+=3){var q=p.getPointAtLength(d);CP.push([q.x,q.y,r])}});
+  m.querySelectorAll('.bdg circle').forEach(function(c){CP.push([+c.getAttribute('cx'),+c.getAttribute('cy'),parseInt(c.parentNode.getAttribute('data-r'),10)])})}
+ var c=m.getScreenCTM();if(!c)return 0;var pt=m.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;pt=pt.matrixTransform(c.inverse());
+ var best=0,bd=1e12;for(var k=0;k<CP.length;k++){var dx=CP[k][0]-pt.x,dy=CP[k][1]-pt.y,d=dx*dx+dy*dy;if(d<bd){bd=d;best=CP[k][2]}}
+ return bd<=MAXD*MAXD?best:0}
+function seen(el){var r=el.getBoundingClientRect();return r.top>=0&&r.bottom<=(window.innerHeight||document.documentElement.clientHeight)}
+$('map').addEventListener('click',function(e){var g=e.target.closest('.bdg'),r=g?parseInt(g.getAttribute('data-r'),10):near(e);if(!r)return;paint(r,'map');if(!seen($('res')))$('res').scrollIntoView({block:'center'})});
 $('map').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}});
 document.querySelector('.rl').addEventListener('click',function(e){if(pick(e))$('res').scrollIntoView({block:'center'})});
 $('f').addEventListener('submit',function(e){
