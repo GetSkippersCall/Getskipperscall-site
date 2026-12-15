@@ -112,7 +112,7 @@ footer span.r{margin-left:auto}footer .fine{display:block;font-size:13.5px;margi
 <footer><div class="wrap"><span class="fine">Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>, licensed CC BY 4.0, and by NOAA and the National Weather Service. Skipper's Call is not affiliated with or endorsed by NOAA or the National Weather Service.</span><span class="fine">* Skipper's Call is a planning aid. It grades a trip from the forecast for your boat, and a forecast can be wrong. It does not tell you that a trip is safe. It does not replace your own judgment, your charts or the official marine forecast. You are the skipper, and every decision to leave the dock is yours.</span><span class="fine">Screens shown are draft designs. The places and numbers in them are examples.</span></div><div class="wrap">
  <span>© 2026 CJL2 LLC. Skipper's Call™</span>
  <a href="/why/">Why it works</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a>
- <span class="r">site 1.26, 15 Dec 2026</span>
+ <span class="r">site 1.28, 15 Dec 2026</span>
 </div></footer>
 
 <script>
@@ -133,6 +133,19 @@ function land(el){   // 1.25: put the part's heading 12 px under the top of the 
   ['touchstart','wheel','keydown','mousedown'].forEach(function(n){window.addEventListener(n,stop,{passive:true,once:true})});
   fix();(function watch(){if(user||tok!==jtok||Date.now()-t0>3500)return;fix();setTimeout(watch,120)})();
 }
+// 1.28: the sample screen. At either end of it, the finger moves the page: the stroke that reaches the end, and every stroke after it.
+Array.prototype.forEach.call(document.querySelectorAll('.ph .scr'),function(s){var y0=null,t0=0,v=0,mine=false,held=false,raf=0;
+  function atEnd(){return s.scrollTop+s.clientHeight>=s.scrollHeight-1}
+  function atTop(){return s.scrollTop<=1}
+  function halt(){if(raf){cancelAnimationFrame(raf);raf=0}v=0}
+  function glide(){var last=Date.now();(function step(){var now=Date.now(),dt=Math.min(40,now-last),y=window.pageYOffset;last=now;if(Math.abs(v)<0.03){raf=0;return}jumpTo(y+v*dt);v*=Math.pow(0.997,dt);raf=requestAnimationFrame(step)})()}
+  window.addEventListener('touchstart',halt,{passive:true});window.addEventListener('wheel',halt,{passive:true});
+  s.addEventListener('touchstart',function(e){halt();mine=false;held=false;if(e.touches.length!==1){y0=null;return}y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
+  s.addEventListener('touchmove',function(e){if(y0===null||e.touches.length!==1)return;var y=e.touches[0].clientY,d=y0-y,now=Date.now(),dt=Math.max(1,now-t0);y0=y;t0=now;if(!d)return;
+    if((d>0&&atEnd())||(d<0&&atTop())){if(e.cancelable){e.preventDefault();held=true}jumpTo(window.pageYOffset+d);v=0.7*(d/dt)+0.3*v;mine=true}
+    else{mine=false;v=0;if(held){if(e.cancelable)e.preventDefault();s.scrollTop+=d}}},{passive:false});
+  s.addEventListener('touchend',function(){y0=null;if(mine&&Math.abs(v)>0.15){v=Math.max(-2.5,Math.min(2.5,v));glide()}},{passive:true});
+  s.addEventListener('touchcancel',function(){y0=null;halt()},{passive:true})});
 var tp=$('tp');
 var tpShow=function(){};
 function onHome(){var h=$('v-home');return !!h&&!h.hidden}   // the home page, or in the preview the home part showing
