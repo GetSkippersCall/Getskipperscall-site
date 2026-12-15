@@ -78,6 +78,9 @@ nav .btn{padding:10px 18px;font-size:15px;white-space:nowrap}
 .rel i{font-style:normal;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff;font-weight:800;background:var(--go)}
 .out{background:var(--deep);color:#fff;border-radius:22px;padding:24px;margin-top:28px}
 .doc .out h2{margin:0 0 8px 0;font-size:clamp(26px,4vw,36px);color:#fff}.doc .out p{color:#E3F3F4;font-size:18px}.out .btn{margin-top:8px}
+.tp{position:fixed;right:12px;bottom:16px;z-index:19;height:48px;min-width:48px;padding:0 16px;border-radius:24px;border:2px solid #fff;background:var(--deep);color:#fff;font:700 15px var(--disp);cursor:pointer;box-shadow:0 8px 24px rgba(4,30,34,.45)}
+.tp[hidden]{display:none}
+@media (max-width:760px){.tp{bottom:76px}}
 footer{background:var(--deep);color:#D5EBEC;padding:30px 0;font-size:15px}
 footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center}footer a{color:#fff;font-weight:600;text-decoration:none}footer a:hover{text-decoration:underline}
 footer span.r{margin-left:auto}footer .fine{display:block;font-size:13.5px;margin-bottom:14px;max-width:70ch}footer .fine a{font-weight:600;text-decoration:underline}
@@ -105,10 +108,11 @@ footer span.r{margin-left:auto}footer .fine{display:block;font-size:13.5px;margi
 </div></div></main>
 <!--END:privacy-->
 
+<button id="tp" class="tp" type="button" hidden aria-label="Back to top"><span aria-hidden="true">↑</span> Top</button>
 <footer><div class="wrap"><span class="fine">Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>, licensed CC BY 4.0, and by NOAA and the National Weather Service. Skipper's Call is not affiliated with or endorsed by NOAA or the National Weather Service.</span><span class="fine">* Skipper's Call is a planning aid. It grades a trip from the forecast for your boat, and a forecast can be wrong. It does not tell you that a trip is safe. It does not replace your own judgment, your charts or the official marine forecast. You are the skipper, and every decision to leave the dock is yours.</span><span class="fine">Screens shown are draft designs. The places and numbers in them are examples.</span></div><div class="wrap">
  <span>© 2026 CJL2 LLC. Skipper's Call™</span>
  <a href="/why/">Why it works</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a>
- <span class="r">site 1.23, 12 Dec 2026</span>
+ <span class="r">site 1.26, 15 Dec 2026</span>
 </div></footer>
 
 <script>
@@ -119,17 +123,39 @@ var navl=$('navl'), mb=$('mb');
 function menu(open){navl.classList.toggle('open',open);mb.setAttribute('aria-expanded',open?'true':'false')}
 mb.addEventListener('click',function(e){e.stopPropagation();menu(!navl.classList.contains('open'))});
 document.addEventListener('click',function(){menu(false)});
+var jtok=0;
+function jumpTo(y){try{window.scrollTo({top:y,left:0,behavior:'instant'})}catch(e){window.scrollTo(0,y)}}   // at once, not a slow ride down the page
+function land(el){   // 1.25: put the part's heading 12 px under the top of the screen, and hold it there while late content arrives
+  var tok=++jtok,t0=Date.now(),user=false,hd=el?(el.querySelector('.kick,h1,h2')||el):null;
+  function fix(){var max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight),y=hd?Math.round(window.pageYOffset+hd.getBoundingClientRect().top-12):0;
+    y=Math.max(0,Math.min(max,y));if(Math.abs(y-window.pageYOffset)>1)jumpTo(y)}
+  function stop(){user=true}
+  ['touchstart','wheel','keydown','mousedown'].forEach(function(n){window.addEventListener(n,stop,{passive:true,once:true})});
+  fix();(function watch(){if(user||tok!==jtok||Date.now()-t0>3500)return;fix();setTimeout(watch,120)})();
+}
+var tp=$('tp');
+var tpShow=function(){};
+function onHome(){var h=$('v-home');return !!h&&!h.hidden}   // the home page, or in the preview the home part showing
+if(tp){tpShow=function(){tp.hidden=onHome()&&window.pageYOffset<window.innerHeight*1.2};window.addEventListener('scroll',tpShow,{passive:true});window.addEventListener('resize',tpShow);tpShow();
+  tp.addEventListener('click',function(){tp.blur();if(onHome()){land(null)}else if(MODE==='preview'){if(location.hash==='#home'||location.hash===''){land(null)}else{location.hash='#home'}}else{location.href='/'}})}
+if(MODE!=='preview'){
+  var same=function(a){var x=a.pathname.replace(/index\.html$/,''),y=location.pathname.replace(/index\.html$/,'');return a.host===location.host&&x===y};
+  document.querySelectorAll('a[href*="#"]').forEach(function(a){a.addEventListener('click',function(e){
+    var id=(a.hash||'').slice(1),el=id&&same(a)?$(id):null;if(!el)return;
+    e.preventDefault();menu(false);land(el);if(history.replaceState)history.replaceState(null,'','#'+id)})});
+  if(location.hash.length>1){var first=$(location.hash.slice(1));if(first){land(first);window.addEventListener('load',function(){if(jtok===1)land(first)})}}
+}
 if(MODE==='preview'){
   var show=function(){
     var h=(location.hash||'').replace('#',''), v=VIEWS.indexOf(h)>0?h:'home';
-    VIEWS.forEach(function(n){$('v-'+n).hidden=(n!==v)});
-    if(pending&&v==='home'){var el=$(pending);pending='';if(el){el.scrollIntoView();return}}
-    window.scrollTo(0,0);
+    VIEWS.forEach(function(n){$('v-'+n).hidden=(n!==v)});tpShow();
+    if(pending&&v==='home'){var el=$(pending);pending='';if(el){land(el);return}}
+    land(null);
   };
   document.querySelectorAll('[data-jump]').forEach(function(a){a.addEventListener('click',function(e){
     pending=a.getAttribute('data-jump');
     if($('v-home').hidden){return}
-    e.preventDefault();var el=$(pending);pending='';if(el)el.scrollIntoView();
+    e.preventDefault();var el=$(pending);pending='';if(el)land(el);
   })});
   window.addEventListener('hashchange',show);show();
 }
