@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://getskipperscall.com/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Skipper's Call", "applicationCategory": "TravelApplication", "operatingSystem": "iOS, Android", "description": "A phone app for people who own power boats. It tells you if you can take your boat, from your dock, to the places you go, and when to leave, five days ahead. Opens in spring 2027 with New York, north Jersey, Long Island and Connecticut.", "url": "https://getskipperscall.com/", "offers": {"@type": "Offer", "price": "59.99", "priceCurrency": "USD", "description": "Per year. 14 days free."}, "publisher": {"@type": "Organization", "name": "CJL2 LLC"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Skipper's Call", "applicationCategory": "TravelApplication", "operatingSystem": "iOS, Android", "description": "A phone app for people who own power boats. It tells you if you can take your boat, from your dock, to the places you go, and when to leave, five days ahead. Opens in spring 2027 with New York, north Jersey, Long Island and Connecticut.", "keywords": "boating, marine weather, boat forecast, marine conditions, offshore fishing, boating conditions, tides and currents, go/no-go boating, marine trip planning, departure planning", "url": "https://getskipperscall.com/", "offers": {"@type": "Offer", "price": "59.99", "priceCurrency": "USD", "description": "Per year. 14 days free."}, "publisher": {"@type": "Organization", "name": "CJL2 LLC"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -180,7 +180,7 @@ input#lvr{position:absolute;left:0;bottom:0;width:1px;min-width:0;height:1px;pad
   <div class="suc"><div class="sui"><svg viewBox="0 0 64 64" width="62" height="62" aria-hidden="true"><path d="M12 50 C20 30 30 44 38 28 S52 18 54 12" stroke="#fff" stroke-width="3" fill="none" stroke-dasharray="1 7" stroke-linecap="round"/><circle cx="12" cy="50" r="7" fill="#fff"/><circle cx="33" cy="36" r="7" fill="#1F9447" stroke="#fff" stroke-width="3"/><circle cx="54" cy="12" r="7" fill="#F5A300" stroke="#fff" stroke-width="3"/><circle cx="50" cy="48" r="7" fill="#D73C30" stroke="#fff" stroke-width="3"/></svg></div><div><b class="n">3</b><h3>Your places</h3><p>Add the places you run to, by marina name, by address or with a pin on the map.</p></div></div>
  </div>
  <p class="sub2">After that, every answer is for your boat, from your dock, to your places.</p>
- <details class="fold"><summary>See how set-up works</summary>
+ <details class="fold"><summary><span class="so">See how set-up works</span><span class="sc">✕ Close</span></summary>
   <div class="clip" id="clip" role="group" aria-label="Setting up your boat, in four steps">
    <div class="cw" id="cw">
     <img src="/img/setup-1m.webp" alt="Set-up screen: Formula 330 typed in, and the app answering Formula 330 Crossover Bowrider, bowrider with cabin, 33 ft, V hull, about 14,750 lb loaded" width="520" height="900" loading="lazy">
@@ -412,7 +412,7 @@ if(!still&&'IntersectionObserver' in window){ var io=new IntersectionObserver(fu
    <div class="ticks"><span>6a</span><span>8a</span><span>10a</span><span>12p</span><span>2p</span><span>4p</span><span>6p</span><span>8p</span><span>10p</span></div>
    <input id="lvr" type="range" min="0" max="16" step="1" value="1" aria-label="Hour to leave, from 6 AM to 10 PM">
   </div>
-  <div class="lvj" id="lvj"><div id="lvmap"></div><script src="/js/wmap.js?v=2"></script><details class="fold lvfold"><summary>See the trip, leg by leg</summary><p class="lgh">Tap a leg to open it.</p><ol id="lvst"></ol><div class="key"><span><i class="k1"></i>Sea</span><span><i class="k2"></i>Wind</span> drawn on the boat where each one meets it</div><button type="button" class="fclose">Close</button></details></div>
+  <div class="lvj" id="lvj"><div id="lvmap"></div><script src="/js/wmap.js?v=2"></script><details class="fold lvfold"><summary><span class="so">See the trip, leg by leg</span><span class="sc">✕ Close</span></summary><p class="lgh">Tap a leg to open it.</p><ol id="lvst"></ol><div class="key"><span><i class="k1"></i>Sea</span><span><i class="k2"></i>Wind</span> drawn on the boat where each one meets it</div><button type="button" class="fclose">Close</button></details></div>
   <div class="lvn">Real figures from the engine: the forecast of Sat 18 Jul 2026 for that day, a 33-foot bowrider from Sea Bright to Port Jefferson by Hell Gate, and home again. One example. In the app it is your boat, your dock and today's forecast.</div>
  </div>
 </section></div>
@@ -644,6 +644,37 @@ i.addEventListener('input',show)})();
  <h2>Who is behind it</h2>
  <p>Skipper's Call was built by a boater in Sea Bright, New Jersey, for the boats on his own dock. Before it was an app, it ran as a web app on more than 100 mornings in 2026, for boats from 23 to 49 feet: center console fishing boats, bowriders, cruisers and a yacht, such as a Contender, a Cobalt, a Regulator, a Formula and a Galeon.</p>
 </section></div>
+<style>
+.fold .sc,.fold[open] .so{display:none}.fold[open] .sc{display:inline}
+.fold[open]>summary{position:sticky;top:12px;z-index:6;background:var(--deep);color:#fff;box-shadow:0 0 0 2px #fff,0 8px 20px rgba(4,30,34,.4)}
+#v-home .fold[open]>summary::after{content:none}
+/* 1.37: wide screens only. Nothing here reaches a screen 900 px wide or less. */
+@media (min-width:901px){
+ .hero,.su,.lv,.pain,#said,.join,.who{text-align:center}
+ .hero p.lead,.hero p.hq,.lv p.sub,.pain p.sub,.join p.sub,.su .sub2{margin-left:auto!important;margin-right:auto!important}
+ .hero p.lead{text-wrap:balance}.hero p.src{display:inline-block}.hero .cta,.dir{justify-content:center}
+ .suc,.lvc,.pcard,.why3 div,form,.mapc,#said figure,.clip{text-align:left}
+ .who{margin:0 auto}.clip{max-width:440px;margin:0 auto}
+ /* Where can I go: words left, the phone right */
+ .ev{display:grid;grid-template-columns:1fr 430px;column-gap:56px;grid-template-rows:auto 1fr auto auto auto auto auto 1fr}
+ .ev>*{grid-column:1}.ev>.kick{grid-row:3}.ev>h2{grid-row:4}.ev>p.sub{grid-row:5}.ev>.tapn{grid-row:6;text-align:left;font-size:19px;margin:0 0 18px 0}.ev>.cta2{grid-row:7;text-align:left}
+ .ev>div:has(>.ex){grid-column:2;grid-row:1}.ev>.phones{grid-column:2;grid-row:2/-1}
+ .ev .ph .scr{height:clamp(460px,calc(100vh - 190px),680px)}
+ /* When do I leave: the answer, the bar and the legs left, the map right */
+ .lvc{max-width:none;overflow:clip;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-rows:auto auto auto auto auto 1fr}
+ .lvc>*{grid-column:1}.lvc>.lvb{grid-column:1/-1;grid-row:1}.lvc>.lvt{grid-row:2}.lvc>.slh{grid-row:3}.lvc>.lvs{grid-row:4}
+ #lvj,#lvj[hidden]{display:contents!important}#lvj[hidden]>details{display:none}
+ #lvmap{grid-column:2;grid-row:2/7;align-self:start;position:sticky;top:12px;padding:16px 20px 0 0}
+ #leave .lvfold{grid-column:1;grid-row:5;margin:0 20px 16px 20px}
+ .lvc>.lvn{grid-column:1/-1;grid-row:7;padding-top:4px}
+ /* Built around your boat: words left, the five boats right */
+ .boat{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:44px;grid-template-rows:auto auto auto 1fr}
+ .boat>*{grid-column:1}.boat>.bg{grid-column:2;grid-row:1/-1}.boat h2{font-size:clamp(34px,3.7vw,44px);line-height:1.06}.boat p.sub{font-size:18px;margin-bottom:0}
+ /* The quotes: John left, the other three stacked right */
+ #said>div:last-child{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:stretch!important}
+ #said figure:first-child{grid-row:1/span 3}#said figure:first-child blockquote{font-size:clamp(20px,2vw,23px)!important}
+}
+</style>
 <style>.sj{display:none}@media (max-width:760px){.sj{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:20;text-align:center;box-shadow:0 10px 30px rgba(4,30,34,.5)}.sj.off{display:none}#v-home{padding-bottom:76px}}</style>
 <a class="btn sj" id="sj" href="#join">Join the list</a>
 <script>(function(){var s=document.getElementById("sj"),j=document.getElementById("join"),h=document.querySelector(".hero");if(!s||!j||!("IntersectionObserver" in window))return;var a=false,b=!!h;function f(){s.classList.toggle("off",a||b)}f();new IntersectionObserver(function(e){a=e[0].isIntersecting;f()},{threshold:0}).observe(j);if(h)new IntersectionObserver(function(e){b=e[0].isIntersecting;f()},{threshold:0}).observe(h)})();</script>
@@ -652,6 +683,7 @@ i.addEventListener('input',show)})();
 
 <style>
 .doc{background:var(--card);border-radius:26px;padding:34px;margin:22px 0 64px 0;max-width:800px}
+@media (min-width:901px){.doc{margin-left:auto;margin-right:auto}}   /* 1.37: centred on a wide screen */
 .doc h1{font-size:clamp(38px,6vw,60px);margin-bottom:16px}.doc h2{font-size:26px;margin:30px 0 8px 0;line-height:1.15}
 .doc p,.doc li{color:var(--body);max-width:65ch}.doc p{margin:0 0 12px 0}.doc b{color:var(--deep)}
 .doc .mail{font-weight:800;font-size:clamp(20px,3.4vw,28px);color:#0A626B;word-break:break-all}
@@ -666,6 +698,7 @@ i.addEventListener('input',show)})();
 .doc .out h2{margin:0 0 8px 0;font-size:clamp(26px,4vw,36px);color:#fff}.doc .out p{color:#E3F3F4;font-size:18px}.out .btn{margin-top:8px}
 .tp{position:fixed;right:12px;bottom:16px;z-index:19;height:48px;min-width:48px;padding:0 16px;border-radius:24px;border:2px solid #fff;background:var(--deep);color:#fff;font:700 15px var(--disp);cursor:pointer;box-shadow:0 8px 24px rgba(4,30,34,.45)}
 .tp[hidden]{display:none}
+.tp.bk{right:112px}@media (max-width:900px){.tp.aside{visibility:hidden}}
 @media (max-width:760px){.tp{bottom:76px}}
 footer{background:var(--deep);color:#D5EBEC;padding:30px 0;font-size:15px}
 footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center}footer a{color:#fff;font-weight:600;text-decoration:none}footer a:hover{text-decoration:underline}
@@ -678,11 +711,12 @@ footer span.r{margin-left:auto}footer .fine{display:block;font-size:13.5px;margi
 
 
 
+<button id="bk" class="tp bk" type="button" hidden aria-label="Back to where you were"><span aria-hidden="true">‹</span> Back</button>
 <button id="tp" class="tp" type="button" hidden aria-label="Back to top"><span aria-hidden="true">↑</span> Top</button>
 <footer><div class="wrap"><span class="fine">Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>, licensed CC BY 4.0, and by NOAA and the National Weather Service. Skipper's Call is not affiliated with or endorsed by NOAA or the National Weather Service.</span><span class="fine">* Skipper's Call is a planning aid. It grades a trip from the forecast for your boat, and a forecast can be wrong. It does not tell you that a trip is safe. It does not replace your own judgment, your charts or the official marine forecast. You are the skipper, and every decision to leave the dock is yours.</span><span class="fine">Screens shown are draft designs. The places and numbers in them are examples.</span></div><div class="wrap">
  <span>© 2026 CJL2 LLC. Skipper's Call™</span>
  <a href="/why/">Why it works</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a>
- <span class="r">site 1.36, 26 Dec 2026</span>
+ <span class="r">site 1.37, 27 Dec 2026</span>
 </div></footer>
 
 <script>
@@ -719,19 +753,37 @@ Array.prototype.forEach.call(document.querySelectorAll('.ph .scr'),function(s){v
 var tp=$('tp');
 var tpShow=function(){};
 function onHome(){var h=$('v-home');return !!h&&!h.hidden}   // the home page, or in the preview the home part showing
-if(tp){tpShow=function(){tp.hidden=onHome()&&window.pageYOffset<window.innerHeight*1.2};window.addEventListener('scroll',tpShow,{passive:true});window.addEventListener('resize',tpShow);tpShow();
-  tp.addEventListener('click',function(){tp.blur();if(onHome()){land(null)}else if(MODE==='preview'){if(location.hash==='#home'||location.hash===''){land(null)}else{location.hash='#home'}}else{location.href='/'}})}
+if(tp){tpShow=function(){tp.hidden=onHome()&&window.pageYOffset<window.innerHeight*(window.innerWidth>900?0.5:1.2)};window.addEventListener('scroll',tpShow,{passive:true});window.addEventListener('resize',tpShow);tpShow();
+  tp.addEventListener('click',function(){tp.blur();if(onHome()){TRAIL=[];bkShow()}else mark();if(onHome()){land(null)}else if(MODE==='preview'){if(location.hash==='#home'||location.hash===''){land(null)}else{location.hash='#home'}}else{location.href='/'}})}
+// 1.37: Back. Every tap on a link of ours is remembered with the spot it was made from.
+var bk=$('bk'),TRAIL=[],backTo=null,CAME=false;
+function viewNow(){for(var q=0;q<VIEWS.length;q++){var e=$('v-'+VIEWS[q]);if(e&&!e.hidden)return VIEWS[q]}return 'home'}
+function bkShow(){bk.hidden=!(TRAIL.length||CAME)}
+function mark(){if(MODE==='preview'){TRAIL.push([viewNow(),window.pageYOffset]);bkShow()}else{try{sessionStorage.setItem('sc-in','1');sessionStorage.setItem('sc-y '+location.pathname,Math.round(window.pageYOffset))}catch(e){}}}
+if(MODE!=='preview'){try{CAME=sessionStorage.getItem('sc-in')==='1';sessionStorage.removeItem('sc-in')}catch(e){}
+  if(!CAME)CAME=!!document.referrer&&document.referrer.indexOf(location.origin+'/')===0;CAME=CAME&&history.length>1;bkShow()}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+  if(MODE==='preview'){if((a.getAttribute('href')||'').charAt(0)==='#')mark();return}
+  if(a.host!==location.host||a.protocol!==location.protocol)return;
+  if(a.pathname.replace(/index\.html$/,'')===location.pathname.replace(/index\.html$/,'')&&a.hash.length>1){TRAIL.push(['',window.pageYOffset]);bkShow()}else mark()},true);
+bk.addEventListener('click',function(){bk.blur();jtok++;
+  if(!TRAIL.length){history.back();return}
+  var t=TRAIL.pop();bkShow();
+  if(MODE==='preview'&&t[0]!==viewNow()){backTo=t[1];pending='';location.hash='#'+t[0]}else jumpTo(t[1])});
 if(MODE!=='preview'){
   var same=function(a){var x=a.pathname.replace(/index\.html$/,''),y=location.pathname.replace(/index\.html$/,'');return a.host===location.host&&x===y};
   document.querySelectorAll('a[href*="#"]').forEach(function(a){a.addEventListener('click',function(e){
     var id=(a.hash||'').slice(1),el=id&&same(a)?$(id):null;if(!el)return;
     e.preventDefault();menu(false);land(el);if(history.replaceState)history.replaceState(null,'','#'+id)})});
-  if(location.hash.length>1){var first=$(location.hash.slice(1));if(first){land(first);window.addEventListener('load',function(){if(jtok===1)land(first)})}}
+  var spot=null;try{var nav=performance.getEntriesByType('navigation')[0];if(nav&&nav.type==='back_forward')spot=sessionStorage.getItem('sc-y '+location.pathname)}catch(e){}
+  if(spot!==null){var putBack=function(){jumpTo(+spot)};putBack();window.addEventListener('load',function(){putBack();setTimeout(putBack,60)})}
+  else if(location.hash.length>1){var first=$(location.hash.slice(1));if(first){land(first);window.addEventListener('load',function(){if(jtok===1)land(first)})}}
 }
 if(MODE==='preview'){
   var show=function(){
     var h=(location.hash||'').replace('#',''), v=VIEWS.indexOf(h)>0?h:'home';
     VIEWS.forEach(function(n){$('v-'+n).hidden=(n!==v)});tpShow();
+    if(backTo!==null){var y=backTo;backTo=null;jtok++;jumpTo(y);return}
     if(pending&&v==='home'){var el=$(pending);pending='';if(el){land(el);return}}
     land(null);
   };
@@ -770,7 +822,7 @@ function leave(i){
   i=Math.max(0,Math.min(16,i));lvr.value=i;var t=TRIP.rows[6+i],c=BAR.charAt(i),b=$('lvb');
   b.className='lvb'+(c==='g'?'':' '+c);$('lvm').textContent=c==='g'?'✓':c==='a'?'−':c==='r'?'✕':'';
   knob.style.left=(bar.offsetLeft+(i+0.5)*bar.offsetWidth/17-3)+'px';
-  if(!t||c==='x'){$('lvh').textContent=hr(i);$('lv1').textContent='No trip offered at '+hr(i)+'.';$('lv2').textContent='Grey: after sunset, or too late to be in by 10 PM.';$('lvj').hidden=true;return}
+  if(!t||c==='x'){$('lvh').textContent=hr(i);$('lv1').textContent='No trip offered at '+hr(i)+'.';$('lv2').textContent='Grey: after sunset, or too late to be in by 10 PM.';$('lvj').hidden=true;$('lvmap').innerHTML=map(null);return}
   var g=t.gate;$('lvj').hidden=false;
   $('lvh').textContent=c==='g'?'Good to go':'Leave '+t.leave;
   $('lv1').textContent=(HOME?'Leave Port Jefferson '+t.leave+', home by ':'Leave '+t.leave+', in by ')+t.arrive+(t.dark?', after dark.':', in daylight.');
@@ -791,13 +843,14 @@ function legShow(){
   for(var q=1;q<ps.length;q++){var st=HOME?5-ord[q-1]:ord[q-1];ps[q].setAttribute('opacity',(!FOLD.open||LEG<0||st===LEG)?'1':'0.3')}
 }
 var FOLD=document.querySelector('details.lvfold');
-function legWorst(){var t=TRIP.rows[6+parseInt(lvr.value,10)],w=-1,r={g:0,a:1,r:2};if(t&&t.st)t.st.forEach(function(x,k){if((r[x.c]||0)>(w<0?0:(r[t.st[w].c]||0)))w=k});return w}
-FOLD.addEventListener('toggle',function(){legShow();var sj=document.getElementById('sj');if(sj)sj.classList.toggle('off2',FOLD.open);var tp=document.querySelector('[aria-label="Back to top"]');if(tp)tp.style.visibility=FOLD.open?'hidden':'';if(FOLD.open)$('lvb').scrollIntoView({block:'start',behavior:'smooth'})});
+function legWorst(){var t=TRIP.rows[6+parseInt(lvr.value,10)],w=-1,r={g:0,a:1,r:2};if(t&&t.st&&BAR.charAt(+lvr.value)!=='x')t.st.forEach(function(x,k){if((r[x.c]||0)>(w<0?0:(r[t.st[w].c]||0)))w=k});return w}
+FOLD.addEventListener('toggle',function(){legShow();var sj=document.getElementById('sj');if(sj)sj.classList.toggle('off2',FOLD.open);var tp=document.querySelector('[aria-label="Back to top"]');[tp,$('bk')].forEach(function(b){if(b)b.classList.toggle('aside',FOLD.open)});if(FOLD.open)$('lvb').scrollIntoView({block:'start',behavior:'smooth'})});
 var LEGKEY='';var leave0=leave;leave=function(i){leave0(i);var k=(HOME?'h':'o')+lvr.value;if(k!==LEGKEY){LEGKEY=k;LEG=legWorst()}legShow()};
 function bestHour(){var g=BAR.indexOf('g');if(g<0)g=BAR.indexOf('a');return g<0?0:g}
 function legPick(e){var li=e.target.closest('#lvst li');if(!li||li.classList.contains('end'))return;var k=Array.prototype.indexOf.call(li.parentNode.children,li);LEG=(k===LEG)?-1:k;legShow()}
 $('lvst').addEventListener('click',legPick);$('lvst').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();legPick(e)}});
 document.querySelectorAll('.fclose').forEach(function(b){b.addEventListener('click',function(){var d=b.closest('details');d.open=false;d.querySelector('summary').scrollIntoView({block:'center'})})});
+document.querySelectorAll('details.fold').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)return;var r=d.querySelector('summary').getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight)jumpTo(window.pageYOffset+r.top-window.innerHeight/2)})});
 if('IntersectionObserver' in window){var nio=new IntersectionObserver(function(e){if(e[0].isIntersecting){knob.classList.add('nudge');nio.disconnect()}},{threshold:1});nio.observe(bar)}
 bar.addEventListener('pointerdown',function(){knob.classList.remove('nudge')});
 lvr.addEventListener('input',function(){leave(parseInt(lvr.value,10))});
