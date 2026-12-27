@@ -37,7 +37,7 @@ h1,h2,h3{text-wrap:balance;margin:0;line-height:1.04;font-weight:800}
 <body>
 
 <style>
-.pv{background:#3A2600;color:#FFE9B8;font-size:13.5px;font-weight:600;text-align:center;padding:8px 16px}
+.pv{padding-bottom:84px!important;background:#3A2600;color:#FFE9B8;font-size:13.5px;font-weight:600;text-align:center;padding:8px 16px}
 nav{display:flex;align-items:center;gap:18px;padding:14px 0;position:relative}
 .logo{font-weight:800;font-size:24px;color:#fff;text-decoration:none;letter-spacing:-.01em;margin-right:auto;white-space:nowrap}.logo sup{font-size:11px;font-weight:600}
 .navl{display:flex;gap:18px;align-items:center}
@@ -48,14 +48,14 @@ nav .btn{padding:10px 18px;font-size:15px;white-space:nowrap}
  .navl{display:none;position:absolute;right:0;top:100%;z-index:9;flex-direction:column;align-items:stretch;gap:0;background:var(--deep);border-radius:18px;padding:8px;min-width:210px;box-shadow:0 18px 40px rgba(4,30,34,.5)}
  .navl.open{display:flex}.navl a{padding:12px 14px;font-size:17px}}
 </style>
-
 <div class="wrap"><nav aria-label="Main">
  <a class="logo" href="/" style="display:flex;align-items:center;gap:10px"><img src="/img/logo-144.webp" alt="" width="44" height="44" style="border-radius:10px"><span>Skipper's Call<sup>™</sup></span></a>
  <div class="navl" id="navl">
   <a href="/why/">Why it works</a>
   <a href="/#setup">How it works</a>
-  <a href="/#leave">Try it</a>
-  <a href="/#join">Your area</a>
+  <a href="/#w-every">Where can I go?</a>
+  <a href="/#leave">When do I leave?</a>
+  <a href="/#join" class="ya">Your area</a>
   <a href="/support/">Support</a>
  </div>
  <a class="btn" href="/#join">Join the list</a>
@@ -66,11 +66,22 @@ nav .btn{padding:10px 18px;font-size:15px;white-space:nowrap}
 
 <style>
 .doc{background:var(--card);border-radius:26px;padding:34px;margin:22px 0 64px 0;max-width:800px}
-@media (min-width:901px){.doc{margin-left:auto;margin-right:auto}}   /* 1.37: centred on a wide screen */
+@media (min-width:761px){.doc{margin-left:auto;margin-right:auto}}   /* 1.37: centred on a wide screen */
 .doc h1{font-size:clamp(38px,6vw,60px);margin-bottom:16px}.doc h2{font-size:26px;margin:30px 0 8px 0;line-height:1.15}
 .doc p,.doc li{color:var(--body);max-width:65ch}.doc p{margin:0 0 12px 0}.doc b{color:var(--deep)}
 .doc .mail{font-weight:800;font-size:clamp(20px,3.4vw,28px);color:#0A626B;word-break:break-all}
 .doc .lead{font-size:20px;color:var(--deep);font-weight:500}
+/* 1.39: Why it works on one screen */
+.doc p,.doc li{overflow-wrap:anywhere}
+@media (min-width:761px){.navl{gap:16px}.navl a.ya{display:none}.navl a{font-size:15px;white-space:nowrap}footer{padding-bottom:84px!important}}
+@media (min-width:761px) and (max-width:900px){.wrap{padding:0 18px}.navl{gap:12px}.navl a{font-size:13.5px}.logo{font-size:19px}nav .btn{padding:9px 13px;font-size:14px}}
+.wg{display:grid;gap:12px;margin:16px 0 0 0}.wg div{background:var(--foam);border-radius:18px;padding:14px 16px}.doc.wy h2{font-size:20px;margin:0 0 4px 0}.doc.wy p,.doc.wy li{font-size:16px;line-height:1.4;margin:0;max-width:none}.doc.wy .lead{font-size:20px}.doc.wy .wh{font-size:24px;margin:20px 0 8px 0}
+.doc.wy .out{margin-top:18px;padding:18px 20px}.doc.wy .out h2{font-size:24px;margin:0 0 4px 0}.wo .btn{margin-top:12px}
+@media (min-width:761px){.doc.wy{max-width:none;padding:clamp(16px,3vh,34px) clamp(22px,3vw,40px);margin:4px 0 20px 0;min-height:min(calc(100vh - 92px),860px);display:flex;flex-direction:column;justify-content:space-between}
+ .doc.wy h1{font-size:clamp(34px,6.4vh,54px);margin-bottom:4px}.wg{grid-template-columns:repeat(3,1fr);margin-top:12px}.doc.wy .wh{margin:12px 0 8px 0}.rel.wr{grid-template-columns:1fr 1fr;gap:10px 28px;margin:0}
+ .wo{display:flex;align-items:center;justify-content:space-between;gap:20px}.wo .btn{margin:0!important;white-space:nowrap}.doc.wy .out{margin-top:14px;padding:14px 20px}}
+@media (min-width:761px) and (max-height:760px){nav{padding:6px 0}.doc.wy{padding-top:10px;padding-bottom:10px;margin-bottom:8px;min-height:calc(100vh - 84px)}.doc.wy h1{font-size:34px;margin-bottom:0}.doc.wy .lead{font-size:18px}.wg{margin-top:8px}.wg div{padding:10px 14px}.doc.wy p,.doc.wy li{line-height:1.32}.doc.wy .wh{font-size:21px;margin:8px 0 6px 0}.rel.wr{gap:7px 28px}.doc.wy .out{margin-top:9px;padding:10px 18px}.doc.wy .out h2{font-size:21px;margin:0}}
+@media (min-width:761px) and (orientation:portrait){.doc.wy p,.doc.wy li{font-size:18px}.doc.wy .lead{font-size:23px}.wo{flex-direction:column;align-items:flex-start}}
 .dr{background:#FFF1CC;color:#3A2600;border-radius:14px;padding:12px 14px;font-weight:600;font-size:15px;margin-bottom:20px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px 0;padding:0;list-style:none}
 .chips li{background:var(--foam);border-radius:14px;padding:9px 13px;font-size:15.5px;color:var(--deep);max-width:none}.chips b{display:block}
@@ -81,7 +92,7 @@ nav .btn{padding:10px 18px;font-size:15px;white-space:nowrap}
 .doc .out h2{margin:0 0 8px 0;font-size:clamp(26px,4vw,36px);color:#fff}.doc .out p{color:#E3F3F4;font-size:18px}.out .btn{margin-top:8px}
 .tp{position:fixed;right:12px;bottom:16px;z-index:19;height:48px;min-width:48px;padding:0 16px;border-radius:24px;border:2px solid #fff;background:var(--deep);color:#fff;font:700 15px var(--disp);cursor:pointer;box-shadow:0 8px 24px rgba(4,30,34,.45)}
 .tp[hidden]{display:none}
-.tp.bk{right:112px}@media (max-width:900px){.tp.aside{visibility:hidden}}
+.tp.bk{right:112px}
 @media (max-width:760px){.tp{bottom:76px}}
 footer{background:var(--deep);color:#D5EBEC;padding:30px 0;font-size:15px}
 footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center}footer a{color:#fff;font-weight:600;text-decoration:none}footer a:hover{text-decoration:underline}
@@ -114,13 +125,41 @@ footer span.r{margin-left:auto}footer .fine{display:block;font-size:13.5px;margi
 
 
 
+<style>
+.app .mnear,.app.hw .mfar{display:none}.app.hw .mnear{display:block}.bnd .near1,.app.hw .bnd .far1{display:none}.bnd .far1,.app.hw .bnd .near1{display:inline}
+/* a phone: the opening part is one screen of its own; its arrow stands in the foot, left of Sign me up */
+@media (max-width:760px){.hero{min-height:calc(100svh - 72px);padding:0 0 12px 0!important;box-sizing:border-box;align-items:stretch}.hero>div{display:flex;flex-direction:column}.hero .cta .btn:not(.w){display:none}.hero .cta{flex-wrap:nowrap;gap:8px}.hero .cta .w{white-space:nowrap}
+ .hero .kick{font-size:11px!important;letter-spacing:.05em;line-height:1.3;margin-bottom:4px}.hero h1{font-size:clamp(36px,min(12.4vw,6.7svh),58px)!important}
+ .hero p.lead{font-size:clamp(15.5px,2.45svh,20px)!important;line-height:1.3!important;margin:clamp(5px,1.1svh,14px) 0 0 0!important}.hero h1+p.lead{font-size:clamp(18px,3.1svh,26px)!important;line-height:1.15!important}.hero p.src{font-size:clamp(13.5px,2.2svh,15.5px);margin:clamp(8px,1.5svh,18px) 0!important}
+ .hero .cta~p.lead{font-size:15.5px!important;margin-top:clamp(8px,1.4svh,16px)!important}.hero p.hq{font-size:14.5px!important;line-height:1.3!important;margin:4px 0 0 0!important}.hero .dn{align-self:flex-start;margin:auto 0 0 0;padding:0;height:48px;display:flex;align-items:center;gap:6px}
+ .ph.app .scr{height:clamp(390px,calc(100svh - 182px),546px)!important}}
+@media (max-width:760px) and (max-height:639px){.hero .cta~p.lead,.hero p.hq{display:none}}
+@media (max-width:360px){.hero p.lead{font-size:15px!important}.hero h1+p.lead{font-size:17px!important}.hero h1{font-size:34px!important}.hero .cta .w{padding:12px 11px!important;font-size:14px!important}}
+@media (min-width:761px) and (orientation:portrait){.who{padding-bottom:80px!important}#v-home #said{min-height:calc(100vh - 240px)!important}#v-home .pain{min-height:calc(100vh - 502px)!important;padding-top:20px;padding-bottom:16px}.price{padding-bottom:84px!important}.su,.ev,.lv,.boat,.join{min-height:100vh!important}}
+@media (min-width:761px) and (orientation:portrait) and (max-height:1000px){#said figure{padding:14px 18px!important}#said figure blockquote{font-size:15.5px!important;line-height:1.3!important}#said{padding:18px 0!important}.who p{font-size:15px;line-height:1.35}.who{padding-top:6px!important}#v-home .pain{padding-top:12px;padding-bottom:4px}.pain h2{font-size:42px}.pain p.sub{font-size:17px;margin:8px 0 14px 0}.pain .more{margin-top:10px}#boat.boat,.boat{padding-top:12px!important;padding-bottom:84px!important}.boat p{line-height:1.36!important}.boat .cta2{margin-top:12px!important}.boat .tb{padding:14px 20px!important}.boat .tb .calm,.boat .tb .lvn2{margin-top:6px!important}.boat .b5,.boat .bp{margin-top:7px!important;margin-bottom:7px!important}.boat .bc{padding:9px 12px!important;gap:4px!important}.isnt{padding:12px 0!important}.isnt .pan{padding:16px 22px!important}.isnt .pan ul{gap:7px!important}}
+@media (min-width:1000px) and (orientation:portrait){#v-home .pain{min-height:calc(100vh - 540px)!important}}
+@media (min-width:761px){.doc.wy{min-height:min(calc(100vh - 160px),800px)!important}}
+@media (min-width:761px) and (max-height:760px){.doc.wy{min-height:calc(100vh - 148px)!important}.tb{padding:12px 20px!important}.tb .calm{font-size:15px!important;margin-top:6px!important}.tb .lvn2{font-size:13px!important;line-height:1.3;margin-top:6px!important}.bp{margin-bottom:7px!important}.bc{padding:9px 12px!important}.b5{margin-top:7px!important}}
+/* 1.40: one row at the lower right, on every page: Back, Top, Next, and Sign me up, which stays */
+.fl{position:fixed;right:12px;bottom:16px;z-index:20;display:flex;gap:8px;pointer-events:none}
+.fl>*{position:static!important;pointer-events:auto;white-space:nowrap}.fl .tp.nx{background:var(--deep);color:#fff}
+.fl .sj{display:grid;place-items:center;height:48px;padding:0 18px;border-radius:24px;border:2px solid #fff;background:var(--amber);color:#2A1B00;font:800 16px var(--disp);text-decoration:none;box-shadow:0 8px 24px rgba(4,30,34,.45)}.fl .sj.off{display:none}
+@media (max-width:760px){.fl{bottom:12px}footer{padding-bottom:84px!important}}
+@media (max-width:360px){.fl{gap:6px}.fl .tp{padding:0 11px}.fl .sj{padding:0 13px}}
+</style>
+<div class="fl">
 <button id="bk" class="tp bk" type="button" hidden aria-label="Back to where you were"><span aria-hidden="true">‹</span> Back</button>
 <button id="tp" class="tp" type="button" hidden aria-label="Back to top"><span aria-hidden="true">↑</span> Top</button>
+<button id="nx" class="tp nx" type="button" hidden aria-label="Next part of the page"><span aria-hidden="true">↓</span> Next</button>
+<a class="sj" id="sj" href="/#join">Sign me up</a>
+</div>
+<script>(function(){var s=document.getElementById("sj"),j=document.getElementById("f");if(!j||!("IntersectionObserver" in window))return;new IntersectionObserver(function(e){s.classList.toggle("off",e[e.length-1].isIntersecting)},{threshold:0.25}).observe(j)})();</script>
 <footer><div class="wrap"><span class="fine">Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>, licensed CC BY 4.0, and by NOAA and the National Weather Service. Skipper's Call is not affiliated with or endorsed by NOAA or the National Weather Service.</span><span class="fine">* Skipper's Call is a planning aid. It grades a trip from the forecast for your boat, and a forecast can be wrong. It does not tell you that a trip is safe. It does not replace your own judgment, your charts or the official marine forecast. You are the skipper, and every decision to leave the dock is yours.</span><span class="fine">Screens shown are draft designs. The places and numbers in them are examples.</span></div><div class="wrap">
  <span>© 2026 CJL2 LLC. Skipper's Call™</span>
  <a href="/why/">Why it works</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a>
- <span class="r">site 1.37, 27 Dec 2026</span>
+ <span class="r">site 1.40, 27 Dec 2026</span>
 </div></footer>
+
 
 <script>
 (function(){
@@ -133,8 +172,8 @@ document.addEventListener('click',function(){menu(false)});
 var jtok=0;
 function jumpTo(y){try{window.scrollTo({top:y,left:0,behavior:'instant'})}catch(e){window.scrollTo(0,y)}}   // at once, not a slow ride down the page
 function land(el){   // 1.25: put the part's heading 12 px under the top of the screen, and hold it there while late content arrives
-  var tok=++jtok,t0=Date.now(),user=false,hd=el?(el.querySelector('.kick,h1,h2')||el):null;
-  function fix(){var max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight),y=hd?Math.round(window.pageYOffset+hd.getBoundingClientRect().top-12):0;
+  var tok=++jtok,t0=Date.now(),user=false,hd=el?(el.querySelector('.kick,h1,h2')||el):null,off=12;if(el&&window.innerWidth>760&&el.closest('#v-home')){hd=el;off=0}
+  function fix(){var max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight),y=hd?Math.round(window.pageYOffset+hd.getBoundingClientRect().top-off):0;
     y=Math.max(0,Math.min(max,y));if(Math.abs(y-window.pageYOffset)>1)jumpTo(y)}
   function stop(){user=true}
   ['touchstart','wheel','keydown','mousedown'].forEach(function(n){window.addEventListener(n,stop,{passive:true,once:true})});
@@ -156,8 +195,8 @@ Array.prototype.forEach.call(document.querySelectorAll('.ph .scr'),function(s){v
 var tp=$('tp');
 var tpShow=function(){};
 function onHome(){var h=$('v-home');return !!h&&!h.hidden}   // the home page, or in the preview the home part showing
-if(tp){tpShow=function(){tp.hidden=onHome()&&window.pageYOffset<window.innerHeight*(window.innerWidth>900?0.5:1.2)};window.addEventListener('scroll',tpShow,{passive:true});window.addEventListener('resize',tpShow);tpShow();
-  tp.addEventListener('click',function(){tp.blur();if(onHome()){TRAIL=[];bkShow()}else mark();if(onHome()){land(null)}else if(MODE==='preview'){if(location.hash==='#home'||location.hash===''){land(null)}else{location.hash='#home'}}else{location.href='/'}})}
+if(tp){tpShow=function(){tp.hidden=window.pageYOffset<window.innerHeight*(onHome()&&window.innerWidth<=760?1.2:0.5)};window.addEventListener('scroll',tpShow,{passive:true});window.addEventListener('resize',tpShow);tpShow();
+  tp.addEventListener('click',function(){tp.blur();if(onHome()){TRAIL=[];bkShow()}land(null)})}
 // 1.37: Back. Every tap on a link of ours is remembered with the spot it was made from.
 var bk=$('bk'),TRAIL=[],backTo=null,CAME=false;
 function viewNow(){for(var q=0;q<VIEWS.length;q++){var e=$('v-'+VIEWS[q]);if(e&&!e.hidden)return VIEWS[q]}return 'home'}
@@ -179,7 +218,7 @@ if(MODE!=='preview'){
     var id=(a.hash||'').slice(1),el=id&&same(a)?$(id):null;if(!el)return;
     e.preventDefault();menu(false);land(el);if(history.replaceState)history.replaceState(null,'','#'+id)})});
   var spot=null;try{var nav=performance.getEntriesByType('navigation')[0];if(nav&&nav.type==='back_forward')spot=sessionStorage.getItem('sc-y '+location.pathname)}catch(e){}
-  if(spot!==null){var putBack=function(){jumpTo(+spot)};putBack();window.addEventListener('load',function(){putBack();setTimeout(putBack,60)})}
+  if(spot!==null){var putBack=function(){jumpTo(+spot)};putBack();var held=true;['touchstart','wheel','keydown','mousedown'].forEach(function(n){window.addEventListener(n,function(){held=false},{passive:true,once:true})});(function keep(t){if(!held||t>15)return;putBack();setTimeout(function(){keep(t+1)},80)})(0)}
   else if(location.hash.length>1){var first=$(location.hash.slice(1));if(first){land(first);window.addEventListener('load',function(){if(jtok===1)land(first)})}}
 }
 if(MODE==='preview'){
@@ -198,6 +237,30 @@ if(MODE==='preview'){
   window.addEventListener('hashchange',show);show();
 }
 if(!$('f'))return;
+// 1.38: Next steps through the parts of the page, one screen each
+var nx=$('nx'),PARTS=['#setup','.ev','#leave','#boat','.pain','.isnt','#said','#join'].map(function(q){return document.querySelector(q)}),TALL=window.matchMedia('(orientation:portrait)');
+function nextPart(){for(var q=0;q<PARTS.length;q++){if(!(TALL.matches&&q===5)&&PARTS[q].getBoundingClientRect().top>60)return PARTS[q]}return null}
+function nxShow(){nx.hidden=!onHome()||!nextPart()}
+window.addEventListener('scroll',nxShow,{passive:true});window.addEventListener('resize',nxShow);window.addEventListener('hashchange',function(){setTimeout(nxShow,60)});nxShow();
+nx.addEventListener('click',function(){var e=nextPart();nx.blur();if(e)land(e)});
+// 1.38: the working phone
+(function(){var app=$('app'),scr=$('ascr'),more=$('amore'),toast=$('atoast'),tt=0,auto=true,all=function(q){return Array.prototype.slice.call(app.querySelectorAll(q))};
+  function fit(){more.hidden=!toast.hidden||scr.scrollTop+scr.clientHeight>=scr.scrollHeight-14}
+  function say(t){toast.textContent=t;toast.hidden=false;fit();clearTimeout(tt);tt=setTimeout(hush,5000)}
+  function hush(){clearTimeout(tt);toast.hidden=true;fit()}
+  function open(n){hush();all('.pn').forEach(function(e){e.hidden=e.getAttribute('data-p')!==n});var t=app.querySelector('.pn[data-p="'+n+'"]').getAttribute('data-t')||n;
+    all('.tabs2 button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-o')===t?'true':'false')});scr.scrollTop=0;fit()}
+  function press(box,b){all(box+' button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})}
+  app.addEventListener('click',function(e){var b=e.target.closest('button,a');if(!b||!app.contains(b))return;hush();
+    if(b.hasAttribute('data-o'))open(b.getAttribute('data-o'));
+    else if(b.hasAttribute('data-h')){press('#hw',b);app.classList.toggle('hw',b.getAttribute('data-h')==='1');fit()}
+    else if(b.hasAttribute('data-m')){press('#lm',b);all('[data-v]').forEach(function(v){v.hidden=v.getAttribute('data-v')!==b.getAttribute('data-m')});scr.scrollTop=0;fit()}
+    else if(b===more){auto=false;var g=app.querySelector('#hw'),y=g.offsetTop-10;scr.scrollTo({top:(!app.querySelector('.pn[data-p="grid"]').hidden&&scr.scrollTop<y-20)?y:scr.scrollTop+scr.clientHeight*0.7,behavior:'smooth'})}
+    else if(b.tagName==='BUTTON')say('In the app this opens '+(b.classList.contains('q')?b.getAttribute('aria-label').replace(/, (morning .*|green|amber|red)$/,''):b.querySelector('b').firstChild.textContent.trim())+'. In this sample, tap Port Jefferson, Saturday 21, going out.')});
+  scr.addEventListener('scroll',fit,{passive:true});window.addEventListener('resize',fit);window.addEventListener('load',fit);if('ResizeObserver' in window)new ResizeObserver(fit).observe(scr);fit();
+  // once, when the phone is first in full view: it glides down to the coloured squares, so he sees that it scrolls
+  ['pointerdown','touchstart','wheel','keydown'].forEach(function(n){app.addEventListener(n,function(){auto=false},{passive:true})});
+  if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion:reduce)').matches){var io=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;io.disconnect();setTimeout(function(){if(auto&&window.innerWidth>760&&scr.scrollTop<5)scr.scrollTo({top:$('hw').offsetTop-10,behavior:'smooth'})},1600)},{threshold:0.75});io.observe(app)}})();
 var WAITLIST_URL='https://script.google.com/macros/s/AKfycbyzuCpYu_YHXoZwtfp4HZ2FcrDJO8T2-InTPqE9obIzAH4kHEFWY9gIgSZ_7z00-x5WRg/exec';   // filled in by build_site.py from its one marked line. Empty: the form saves and sends nothing.
 var from='';try{from=(new URLSearchParams(location.search).get('from')||'').replace(/[^a-z0-9-]/gi,'').slice(0,30)}catch(e){}
 var ph=$('phones'),pa=$('pa'),pb=$('pb');
@@ -247,13 +310,14 @@ function legShow(){
 }
 var FOLD=document.querySelector('details.lvfold');
 function legWorst(){var t=TRIP.rows[6+parseInt(lvr.value,10)],w=-1,r={g:0,a:1,r:2};if(t&&t.st&&BAR.charAt(+lvr.value)!=='x')t.st.forEach(function(x,k){if((r[x.c]||0)>(w<0?0:(r[t.st[w].c]||0)))w=k});return w}
-FOLD.addEventListener('toggle',function(){legShow();var sj=document.getElementById('sj');if(sj)sj.classList.toggle('off2',FOLD.open);var tp=document.querySelector('[aria-label="Back to top"]');[tp,$('bk')].forEach(function(b){if(b)b.classList.toggle('aside',FOLD.open)});if(FOLD.open)$('lvb').scrollIntoView({block:'start',behavior:'smooth'})});
+var WAS=null;FOLD.querySelector('summary').addEventListener('click',function(){if(!FOLD.open)WAS=window.pageYOffset});   // 1.39: the spot the page was at before the legs were opened
+FOLD.addEventListener('toggle',function(){legShow();var tp=document.querySelector('[aria-label="Back to top"]');[tp,$('bk')].forEach(function(b){if(b)b.classList.toggle('aside',FOLD.open)});if(FOLD.open){$('lvb').scrollIntoView({block:'start',behavior:'smooth'})}else{jtok++;LEG=legWorst();legShow();if(WAS!==null){var y=WAS;WAS=null;jumpTo(y);setTimeout(function(){if(Math.abs(window.pageYOffset-y)>1)jumpTo(y)},80)}}});
 var LEGKEY='';var leave0=leave;leave=function(i){leave0(i);var k=(HOME?'h':'o')+lvr.value;if(k!==LEGKEY){LEGKEY=k;LEG=legWorst()}legShow()};
 function bestHour(){var g=BAR.indexOf('g');if(g<0)g=BAR.indexOf('a');return g<0?0:g}
 function legPick(e){var li=e.target.closest('#lvst li');if(!li||li.classList.contains('end'))return;var k=Array.prototype.indexOf.call(li.parentNode.children,li);LEG=(k===LEG)?-1:k;legShow()}
 $('lvst').addEventListener('click',legPick);$('lvst').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();legPick(e)}});
-document.querySelectorAll('.fclose').forEach(function(b){b.addEventListener('click',function(){var d=b.closest('details');d.open=false;d.querySelector('summary').scrollIntoView({block:'center'})})});
-document.querySelectorAll('details.fold').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)return;var r=d.querySelector('summary').getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight)jumpTo(window.pageYOffset+r.top-window.innerHeight/2)})});
+document.querySelectorAll('.fclose').forEach(function(b){b.addEventListener('click',function(){var d=b.closest('details');d.open=false})});
+document.querySelectorAll('details.fold').forEach(function(d){d.addEventListener('toggle',function(){if(d.open||d===FOLD)return;var r=d.querySelector('summary').getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight)jumpTo(window.pageYOffset+r.top-window.innerHeight/2)})});
 if('IntersectionObserver' in window){var nio=new IntersectionObserver(function(e){if(e[0].isIntersecting){knob.classList.add('nudge');nio.disconnect()}},{threshold:1});nio.observe(bar)}
 bar.addEventListener('pointerdown',function(){knob.classList.remove('nudge')});
 lvr.addEventListener('input',function(){leave(parseInt(lvr.value,10))});
