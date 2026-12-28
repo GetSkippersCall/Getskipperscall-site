@@ -102,8 +102,8 @@ input#lvr{position:absolute;left:0;bottom:0;width:1px;min-width:0;height:1px;pad
 #lvst li:not(.end){cursor:pointer;padding-bottom:10px}
 #lvst li:not(.on):not(.end)>span:last-child>*:not(.hd){display:none}
 #lvst li:not(.on):not(.end) .hd .mt,#lvst li:not(.on):not(.end) .hd .bt{display:none}
-#lvst li:not(.end) .hd .nm b::after{content:" \203A";color:var(--body);font-weight:700}
-#lvst li.on .hd .nm b::after{content:""}
+#lvst li:not(.end) .hd .nm b::after{content:"";position:absolute;width:7px;height:7px;margin:4px 0 0 6px;border:solid var(--deep);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+#lvst li.on:not(.end) .hd .nm b::after{content:"\2715\a0 Close";position:static;display:table;width:auto;height:auto;margin:6px 0 2px 0;padding:6px 12px;border:0;border-radius:14px;transform:none;background:var(--deep);color:#fff;font:700 14px/1.1 var(--disp)}
 #lvst li.on{background:#F1F6F7;border-radius:14px;padding-top:8px;margin:0 -8px 8px -8px;padding-left:8px;padding-right:8px}
 .hq{color:#fff;font-size:17px;font-weight:600;margin:16px 0 0 0;max-width:30em}.hq b{font-weight:800;margin-left:6px}
 </style>
@@ -159,7 +159,8 @@ input#lvr{position:absolute;left:0;bottom:0;width:1px;min-width:0;height:1px;pad
 </style>
 <div class="wrap"><section class="hero">
  <div>
-  <div class="kick">Coming to iPhone and Android · Opens spring 2027 · New York, north Jersey, Long Island and Connecticut first</div>
+  <div class="kick">Coming in 2027 to iPhone and Android · The East and Gulf Coasts, Maine to Florida to Texas</div>
+  <p class="k2">First release in spring: New York, north Jersey, Long Island and Connecticut. Then the rest of the coast.</p>
   <h1><span>Your boat.</span><span>Your dock.</span><span>Your trip.</span></h1>
   <p class="lead" style="font-weight:800;font-size:clamp(23px,3.2vw,32px);line-height:1.15;margin:18px 0 0 0">Go or no go, and the hour to leave. Out and home, five days ahead.</p>
   <p class="lead" style="margin:14px 0 0 0">A phone app that reads the wind, waves, tides, currents and inlets so you don't have to.</p>
@@ -412,7 +413,7 @@ for(var j=0;j<bp.length;j++)(function(j){ bp[j].addEventListener('click',functio
    <div class="ticks"><span>6a</span><span>8a</span><span>10a</span><span>12p</span><span>2p</span><span>4p</span><span>6p</span><span>8p</span><span>10p</span></div>
    <input id="lvr" type="range" min="0" max="16" step="1" value="1" aria-label="Hour to leave, from 6 AM to 10 PM">
   </div>
-  <div class="lvj" id="lvj"><div id="lvmap"></div><script src="/js/wmap.js?v=2"></script><details class="fold lvfold"><summary><span class="so">See the trip, leg by leg</span><span class="sc">✕ Close</span></summary><p class="lgh">Tap a leg to open it.</p><ol id="lvst"></ol><div class="key"><span><i class="k1"></i>Sea</span><span><i class="k2"></i>Wind</span> drawn on the boat where each one meets it</div><button type="button" class="fclose">Close</button></details></div>
+  <div class="lvj" id="lvj"><div id="lvmap"></div><script src="/js/wmap.js?v=2"></script><details class="fold lvfold"><summary><span class="so">See the trip, leg by leg</span><span class="sc">✕ Close</span></summary><p class="lgh">Tap a leg to open it. Tap again to close it.</p><ol id="lvst"></ol><div class="key"><span><i class="k1"></i>Sea</span><span><i class="k2"></i>Wind</span> drawn on the boat where each one meets it</div><button type="button" class="fclose">Close</button></details></div>
   <div class="lvn">Real figures from the engine: the forecast of Sat 18 Jul 2026 for that day, a 33-foot bowrider from Sea Bright to Port Jefferson by Hell Gate, and home again. One example. In the app it is your boat, your dock and today's forecast.</div>
  </div>
 </section></div>
@@ -730,7 +731,7 @@ i.addEventListener('input',show)})();
  .tp.nx[hidden]~#tp{right:12px!important}.tp.nx{right:12px;background:var(--amber);color:#2A1B00}.tp#tp{right:116px}button.tp.bk{right:214px}
 }
 @media (min-width:761px) and (max-height:760px){nav{padding:8px 0}.hero{align-items:start}.hero h1{font-size:clamp(46px,min(9.4vw,8.5vh),100px)}.hero p.lead{margin-top:6px!important}.hero p.src{margin:9px 0 11px 0!important}.dn{margin-top:0;padding:4px 14px}}
-@media (max-width:760px){.tp.nx{display:none}.hero .cta .w{padding:13px 15px;font-size:15px}}
+@media (max-width:760px){.hero .cta .w{padding:13px 15px;font-size:15px}}
 @media (min-width:761px) and (orientation:portrait){   /* an upright iPad: one tall screen each; the short parts share one */
  .pain{min-height:0;padding-top:max(30px,calc((100vh - 990px)/2))}.isnt{padding:20px 0}.price{padding:0 0 max(30px,calc((100vh - 990px)/2)) 0}
  #said{min-height:calc(min(100vh,1100px) - 190px)}.suc p{font-size:17px}.su .sub2{font-size:21px;margin-top:30px}.su h2,.ev h2,.lv h2,.pain h2{font-size:clamp(38px,6.4vw,60px)}.hero h1{font-size:clamp(60px,12vw,120px)}.hero p.lead{margin-top:18px!important}.dn{margin-top:26px}
@@ -829,12 +830,31 @@ footer span.r{margin-left:auto}footer .fine{display:block;font-size:13.5px;margi
 @media (min-width:1000px) and (orientation:portrait){#v-home .pain{min-height:calc(100vh - 540px)!important}}
 @media (min-width:761px){.doc.wy{min-height:min(calc(100vh - 160px),800px)!important}}
 @media (min-width:761px) and (max-height:760px){.doc.wy{min-height:calc(100vh - 148px)!important}.tb{padding:12px 20px!important}.tb .calm{font-size:15px!important;margin-top:6px!important}.tb .lvn2{font-size:13px!important;line-height:1.3;margin-top:6px!important}.bp{margin-bottom:7px!important}.bc{padding:9px 12px!important}.b5{margin-top:7px!important}}
+/* 1.41 */
+/* 1.43: the opening lines */
+@media (min-width:761px) and (max-width:1000px){.hero .kick{letter-spacing:.055em}}
+@media (max-width:360px){.hero .kick{font-size:10px!important;letter-spacing:.01em!important}}
+.hero p.k2{color:#fff;font-weight:600;font-size:16.5px;line-height:1.3;margin:3px 0 6px 0!important}
+@media (min-width:761px) and (max-height:760px){.hero p.k2{font-size:15.5px;margin:1px 0 2px 0!important}.hero h1{font-size:clamp(42px,min(9.4vw,7.5vh),100px)!important}}
+@media (max-width:760px){.hero p.k2{font-size:13px;line-height:1.3;margin:1px 0 4px 0!important}.hero h1{font-size:clamp(33px,min(12.4vw,5.6svh),58px)!important}.hero p.src{margin:clamp(6px,1.2svh,16px) 0!important}}
+@media (max-width:360px){.hero p.k2{font-size:12.5px}.hero h1{font-size:30px!important}}
+/* 1.42: on a phone Next stands on the opening screen too, in place of See how it works, which went to the same spot */
+@media (max-width:760px){.hero .dn{display:none!important}.hero{padding-bottom:58px!important}}
+/* Craig, 27 Dec 7:13 PM, on his iPad: "is it possible to center it. Change nothing else on the iPad view" */
+@media (min-width:761px){#boat.boat{grid-template-rows:1fr auto auto auto auto 1fr}#boat>.kick{grid-row:2}#boat>h2{grid-row:3}#boat>p.sub{grid-row:4}#boat>.cta2{grid-row:5}#boat>.bg{align-self:center}}
+@media (min-width:761px) and (max-height:760px) and (orientation:landscape){#boat>.bg{margin-bottom:34px}}
+#lvst li:not(.end):not(.on) .hd .nm b{padding-right:19px}#lvst li:not(.end):not(.on) .hd{margin-right:-14px}
+@media (max-width:760px){
+ .fl .tp#tp,.fl button.tp.bk{width:48px;min-width:48px;padding:0;font-size:0}.fl .tp#tp span,.fl .tp.bk span{font-size:22px;line-height:1}
+ .suc .see i{display:inline-block;width:7px;height:7px;margin:0 0 0 7px;font-size:0;vertical-align:middle;position:relative;top:-3px;line-height:0;font-style:normal;border:solid #0A626B;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+ .suc[aria-pressed="true"] .see{visibility:visible;font-size:0;background:var(--deep);border-radius:14px;padding:6px 12px}.suc[aria-pressed="true"] .see i{display:none}.suc[aria-pressed="true"] .see::after{content:"\2715\a0 Close";font:700 14px/1.1 var(--disp);color:#fff}
+}
 /* 1.40: one row at the lower right, on every page: Back, Top, Next, and Sign me up, which stays */
 .fl{position:fixed;right:12px;bottom:16px;z-index:20;display:flex;gap:8px;pointer-events:none}
 .fl>*{position:static!important;pointer-events:auto;white-space:nowrap}.fl .tp.nx{background:var(--deep);color:#fff}
 .fl .sj{display:grid;place-items:center;height:48px;padding:0 18px;border-radius:24px;border:2px solid #fff;background:var(--amber);color:#2A1B00;font:800 16px var(--disp);text-decoration:none;box-shadow:0 8px 24px rgba(4,30,34,.45)}.fl .sj.off{display:none}
 @media (max-width:760px){.fl{bottom:12px}footer{padding-bottom:84px!important}}
-@media (max-width:360px){.fl{gap:6px}.fl .tp{padding:0 11px}.fl .sj{padding:0 13px}}
+@media (max-width:360px){.fl{gap:6px}.fl .tp{padding:0 10px}.fl .sj{padding:0 12px;font-size:15px}.fl .tp#tp,.fl button.tp.bk{width:44px;min-width:44px}}
 </style>
 <div class="fl">
 <button id="bk" class="tp bk" type="button" hidden aria-label="Back to where you were"><span aria-hidden="true">‹</span> Back</button>
@@ -846,7 +866,7 @@ footer span.r{margin-left:auto}footer .fine{display:block;font-size:13.5px;margi
 <footer><div class="wrap"><span class="fine">Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>, licensed CC BY 4.0, and by NOAA and the National Weather Service. Skipper's Call is not affiliated with or endorsed by NOAA or the National Weather Service.</span><span class="fine">* Skipper's Call is a planning aid. It grades a trip from the forecast for your boat, and a forecast can be wrong. It does not tell you that a trip is safe. It does not replace your own judgment, your charts or the official marine forecast. You are the skipper, and every decision to leave the dock is yours.</span><span class="fine">Screens shown are draft designs. The places and numbers in them are examples.</span></div><div class="wrap">
  <span>© 2026 CJL2 LLC. Skipper's Call™</span>
  <a href="/why/">Why it works</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a>
- <span class="r">site 1.40, 27 Dec 2026</span>
+ <span class="r">site 1.44, 28 Dec 2026</span>
 </div></footer>
 
 
@@ -928,7 +948,7 @@ if(MODE==='preview'){
 if(!$('f'))return;
 // 1.38: Next steps through the parts of the page, one screen each
 var nx=$('nx'),PARTS=['#setup','.ev','#leave','#boat','.pain','.isnt','#said','#join'].map(function(q){return document.querySelector(q)}),TALL=window.matchMedia('(orientation:portrait)');
-function nextPart(){for(var q=0;q<PARTS.length;q++){if(!(TALL.matches&&q===5)&&PARTS[q].getBoundingClientRect().top>60)return PARTS[q]}return null}
+function nextPart(){for(var q=0;q<PARTS.length;q++){if(!(TALL.matches&&window.innerWidth>760&&q===5)&&PARTS[q].getBoundingClientRect().top>60)return PARTS[q]}return null}
 function nxShow(){nx.hidden=!onHome()||!nextPart()}
 window.addEventListener('scroll',nxShow,{passive:true});window.addEventListener('resize',nxShow);window.addEventListener('hashchange',function(){setTimeout(nxShow,60)});nxShow();
 nx.addEventListener('click',function(){var e=nextPart();nx.blur();if(e)land(e)});
